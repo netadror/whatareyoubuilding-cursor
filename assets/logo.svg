@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="WhatAreYouBuilding.AI">
+  <title>WhatAreYouBuilding.AI</title>
+  <!--
+    The directory's own mark: a question mark in a serif on a pale blue tile,
+    because the directory is a question. Same shape the embeddable badge stamps
+    on a builder's site (functions/lib/badge.js, TILE_GLYPH) and the same two
+    colours (tileBg #e6ecfb, tileFg #2a50b2).
+
+    The glyph is Instrument Serif's "?" as an outlined path rather than a
+    <text> element: a marketplace card renders this on machines that have never
+    heard of the font, and a font-family stack would fall back to whatever the
+    renderer happens to own.
+  -->
+  <rect width="128" height="128" rx="29" fill="#e6ecfb"/>
+  <path transform="translate(47.57 101.9) scale(0.105 -0.105)" fill="#2a50b2"
+        d="M124 179Q112 179 112 195L108 372Q107 407 113.5 428.0Q120 449 138 467L162 491Q194 523 211.0 551.5Q228 580 228 630Q228 680 210.0 700.0Q192 720 167 720Q124 720 99.5 685.5Q75 651 52 577Q48 563 39 563Q28 563 28 580L31 701Q31 709 34.0 714.0Q37 719 42 723Q58 736 87.0 743.0Q116 750 138 750Q207 750 246.0 713.5Q285 677 285 611Q285 554 263.5 515.5Q242 477 199 436L160 400Q150 390 146.0 378.5Q142 367 141 341L137 195Q137 179 124 179ZM123 -9Q101 -9 85.5 5.5Q70 20 70 44Q70 67 85.5 81.5Q101 96 123 96Q143 96 159.0 81.5Q175 67 175 44Q175 20 159.0 5.5Q143 -9 123 -9Z"/>
+</svg>
