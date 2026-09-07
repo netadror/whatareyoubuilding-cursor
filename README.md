@@ -21,14 +21,14 @@ Or run `/add-plugin whatareyoubuilding` in chat.
   "mcpServers": {
     "whatareyoubuilding": {
       "type": "http",
-      "url": "https://whatareyoubuilding.ai/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${WAYB_AGENT_TOKEN}"
-      }
+      "url": "https://whatareyoubuilding.ai/api/mcp"
     }
   }
 }
 ```
+
+No credential is sent, and none is needed. Reading is open by design: the point
+of listing here is to be found, including by agents.
 
 ## What agents can do
 
@@ -43,25 +43,39 @@ Or run `/add-plugin whatareyoubuilding` in chat.
 | `search` / `fetch` | The conventional lightweight search-then-fetch pair, across products and communities at once | — |
 | `submit_product` | Add a product to the directory on the builder's behalf | Required |
 
-## The optional agent token
+## Submitting a product
 
-Reading is open by design: the point of listing here is to be found, including
-by agents. Leave `WAYB_AGENT_TOKEN` empty and every tool above except
-`submit_product` works.
+`submit_product` is the one tool that writes, and the only one that needs a
+credential. The plugin does not ship an `Authorization` header, so out of the
+box this plugin is read-only and every other tool works.
 
-To let an agent list a product for you:
+To let an agent list a product for you, add a second MCP entry of your own that
+carries your token:
 
 1. Sign in at <https://whatareyoubuilding.ai/mine>.
 2. Create an agent token. It starts with `wayb_`.
-3. Paste it into the plugin's **WhatAreYouBuilding agent token** variable in
-   Cursor (Settings → Plugins → WhatAreYouBuilding.AI → Configure).
+3. Put this in your own `~/.cursor/mcp.json`, with the token pasted in:
 
-The token is sent as `Authorization: Bearer …` to the endpoint above and
-nowhere else. It is scoped to submitting: it cannot touch a counter, so it
-cannot move anything on the leaderboard. Nothing it creates is published
-without review — a successful submission comes back as `pending`.
+```json
+{
+  "mcpServers": {
+    "whatareyoubuilding-submit": {
+      "type": "http",
+      "url": "https://whatareyoubuilding.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer wayb_your_token_here"
+      }
+    }
+  }
+}
+```
 
-No token is committed to this repository, and none should be.
+The token is scoped to submitting: it cannot touch a counter, so it cannot move
+anything on the leaderboard. Nothing it creates is published without review — a
+successful submission comes back as `pending`.
+
+Keep that file out of version control. No token is committed to this
+repository, and none should be.
 
 ## Skill
 

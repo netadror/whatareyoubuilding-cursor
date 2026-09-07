@@ -2,10 +2,7 @@
   "mcpServers": {
     "whatareyoubuilding": {
       "type": "http",
-      "url": "https://whatareyoubuilding.ai/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${WAYB_AGENT_TOKEN}"
-      }
+      "url": "https://whatareyoubuilding.ai/api/mcp"
     }
   }
 }

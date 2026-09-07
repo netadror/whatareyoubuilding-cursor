@@ -120,9 +120,13 @@ disclosed nothing did not — do not treat silence as an invitation.
 credential.
 
 **Requires a token.** `Authorization: Bearer wayb_…`, created by the builder at
-<https://whatareyoubuilding.ai/mine> while signed in. In Cursor it goes in the
-plugin's `WAYB_AGENT_TOKEN` variable. Without it this tool refuses and every
-other tool still works.
+<https://whatareyoubuilding.ai/mine> while signed in. This plugin ships no
+`Authorization` header, so the builder adds their own MCP entry carrying the
+token — the README's "Submitting a product" section has the exact JSON. Without
+it this tool refuses and every other tool still works.
+
+If the tool is not available at all, that is the missing entry and not a
+failure of the directory. Say so, point at the README, and do not retry.
 
 Rules, all of which the server also enforces:
 

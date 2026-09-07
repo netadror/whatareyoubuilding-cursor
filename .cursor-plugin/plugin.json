@@ -5,7 +5,7 @@
   "minClientVersions": {
     "cursor": "3.13.0"
   },
-  "description": "Search the free WhatAreYouBuilding.AI directory of indie AI, SaaS, and dev products. Optional: submit a listing with a builder agent token.",
+  "description": "Search the free WhatAreYouBuilding.AI directory of indie AI, SaaS, and dev products. No API key needed. Submitting a listing needs your own builder agent token.",
   "author": {
     "name": "WhatAreYouBuilding.AI",
     "email": "hello@whatareyoubuilding.ai"
@@ -31,15 +31,5 @@
     "mcp"
   ],
   "mcpServers": "./mcp.json",
-  "skills": "./skills/",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "WAYB_AGENT_TOKEN": {
-        "type": "string",
-        "title": "WhatAreYouBuilding agent token",
-        "description": "Optional. Create one at https://whatareyoubuilding.ai/mine (starts with wayb_). Only submit_product needs it; every read tool works with this left empty."
-      }
-    }
-  }
+  "skills": "./skills/"
 }
