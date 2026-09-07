@@ -11,9 +11,10 @@ All notable changes to this plugin will be documented here.
   `search_products`, `get_product`, `search_communities`, `get_community`,
   `get_leaderboard`, and the `search` / `fetch` pair.
 - Declared the optional `WAYB_AGENT_TOKEN` variable and forwarded it as
-  `Authorization: Bearer …`. It is only read by `submit_product`; the server
-  ignores an absent or unrecognised credential on every read tool, so an empty
-  value leaves the plugin fully working.
+  `Authorization: Bearer ${WAYB_AGENT_TOKEN:-}`. It is only read by
+  `submit_product`. The `:-` is an empty default, so an unconfigured install
+  sends `Bearer ` rather than an unexpanded placeholder, and the server reads
+  that as an anonymous caller — every read tool answers one.
 - Added the `wayb-directory` skill: which tool answers which question, what the
   counters mean (distinct people, not pageviews), the closed region and
   category vocabularies, undisclosed funding as unknown rather than

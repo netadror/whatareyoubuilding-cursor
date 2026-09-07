@@ -23,7 +23,7 @@ Or run `/add-plugin whatareyoubuilding` in chat.
       "type": "http",
       "url": "https://whatareyoubuilding.ai/api/mcp",
       "headers": {
-        "Authorization": "Bearer ${WAYB_AGENT_TOKEN}"
+        "Authorization": "Bearer ${WAYB_AGENT_TOKEN:-}"
       }
     }
   }
@@ -47,7 +47,8 @@ Or run `/add-plugin whatareyoubuilding` in chat.
 
 Reading is open by design: the point of listing here is to be found, including
 by agents. Leave `WAYB_AGENT_TOKEN` empty and every tool above except
-`submit_product` works.
+`submit_product` works — the `:-` in the header is an empty default, so an
+unset token sends `Bearer ` and the server reads that as an anonymous caller.
 
 To let an agent list a product for you:
 
